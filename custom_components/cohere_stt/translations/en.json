@@ -1,0 +1,67 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This Cohere API key is already configured.",
+      "reauth_successful": "Re-authentication was successful."
+    },
+    "error": {
+      "cannot_connect": "Could not connect to Cohere. Check your internet connection and try again.",
+      "invalid_auth": "Cohere rejected this API key. Create a trial key at https://dashboard.cohere.com/api-keys.",
+      "rate_limited": "Cohere rate limit reached. Wait a minute and try again.",
+      "unknown": "Unexpected error while contacting Cohere."
+    },
+    "step": {
+      "reauth_confirm": {
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "A new Cohere trial or production API key."
+        },
+        "description": "Cohere rejected the saved API key. Enter a new API key to reconnect.",
+        "title": "Re-authenticate Cohere"
+      },
+      "user": {
+        "data": {
+          "api_key": "API key",
+          "language_mode": "Language handling",
+          "model": "Transcription model",
+          "transcript_mode": "Transcript style"
+        },
+        "data_description": {
+          "api_key": "Your Cohere API key. A free trial key is available at https://dashboard.cohere.com/api-keys and includes 1,000 audio transcription requests per month.",
+          "language_mode": "Auto-detect lets Cohere identify the spoken language. Pipeline language sends the language selected in your Assist pipeline instead.",
+          "model": "Cohere Transcribe 2 is the most accurate. Transcribe 2 Nano is smaller and faster.",
+          "transcript_mode": "Clean removes filler words and repetitions, which works best for voice commands. Verbatim keeps the exact spoken words."
+        },
+        "description": "Connect Home Assistant Assist to Cohere Transcribe. You need a free trial API key from https://dashboard.cohere.com/api-keys.",
+        "title": "Connect to Cohere"
+      }
+    }
+  },
+  "entity": {
+    "stt": {
+      "stt": {
+        "name": "Speech-to-text"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "language_mode": "Language handling",
+          "model": "Transcription model",
+          "transcript_mode": "Transcript style"
+        },
+        "data_description": {
+          "language_mode": "Auto-detect lets Cohere identify the spoken language. Pipeline language sends the language selected in your Assist pipeline instead.",
+          "model": "Cohere Transcribe 2 is the most accurate. Transcribe 2 Nano is smaller and faster.",
+          "transcript_mode": "Clean removes filler words and repetitions, which works best for voice commands. Verbatim keeps the exact spoken words."
+        },
+        "description": "Choose the Cohere model, language handling, and transcript style used by Assist.",
+        "title": "Cohere Speech-to-Text options"
+      }
+    }
+  }
+}

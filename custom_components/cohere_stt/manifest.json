@@ -1,0 +1,13 @@
+{
+  "domain": "cohere_stt",
+  "name": "Cohere Speech-to-Text",
+  "codeowners": ["@duckida"],
+  "config_flow": true,
+  "dependencies": ["stt"],
+  "documentation": "https://github.com/duckida/hass_cohere",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/duckida/hass_cohere/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

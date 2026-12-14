@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#059669"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#ffffff">HC</text>
+  <rect width="64" height="64" rx="14" fill="#FF7759"/>
+  <g fill="#FFFFFF">
+    <rect x="18" y="29.5" width="3.75" height="5" rx="1.875"/>
+    <rect x="25.5" y="23" width="3.75" height="18" rx="1.875"/>
+    <rect x="33" y="17" width="3.75" height="30" rx="1.875"/>
+    <rect x="40.5" y="24.5" width="3.75" height="15" rx="1.875"/>
+    <rect x="48" y="29" width="3.75" height="6" rx="1.875"/>
+  </g>
 </svg>

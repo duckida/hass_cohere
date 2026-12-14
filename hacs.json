@@ -1,0 +1,5 @@
+{
+  "name": "Cohere Speech-to-Text",
+  "homeassistant": "2026.9.0",
+  "render_readme": true
+}
