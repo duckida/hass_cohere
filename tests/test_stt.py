@@ -2,6 +2,8 @@
 
 from collections.abc import AsyncIterable
 from dataclasses import dataclass, field
+import io
+import wave
 
 from homeassistant.components.stt import (
     AudioBitRates,
@@ -99,14 +101,17 @@ async def test_transcribe_auto_language(hass: HomeAssistant) -> None:
 
     assert result.result is SpeechResultState.SUCCESS
     assert result.text == "turn on the lights"
-    assert client.calls == [
-        {
-            "audio": b"abcdef",
-            "language": "auto",
-            "model": DEFAULT_MODEL,
-            "transcript_mode": DEFAULT_TRANSCRIPT_MODE,
-        }
-    ]
+    assert len(client.calls) == 1
+    call = client.calls[0]
+    assert call["language"] == "auto"
+    assert call["model"] == DEFAULT_MODEL
+    assert call["transcript_mode"] == DEFAULT_TRANSCRIPT_MODE
+    assert isinstance(call["audio"], bytes)
+    with wave.open(io.BytesIO(call["audio"]), "rb") as wav_file:
+        assert wav_file.getnchannels() == 1
+        assert wav_file.getsampwidth() == 2
+        assert wav_file.getframerate() == 16000
+        assert wav_file.readframes(wav_file.getnframes()) == b"abcdef"
 
 
 async def test_transcribe_pipeline_language(hass: HomeAssistant) -> None:

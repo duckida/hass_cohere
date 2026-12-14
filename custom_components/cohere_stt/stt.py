@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from collections.abc import AsyncIterable
+import io
 import logging
+import wave
 
 from homeassistant.components.stt import (
     AudioBitRates,
@@ -117,6 +119,20 @@ class CohereSTTEntity(SpeechToTextEntity):
             _LOGGER.warning("Unsupported Assist language: %s", metadata.language)
             return SpeechResult(None, SpeechResultState.ERROR)
 
+        wav_buffer = io.BytesIO()
+        with wave.open(wav_buffer, "wb") as wav_file:
+            wav_file.setnchannels(metadata.channel.value)
+            wav_file.setsampwidth(metadata.bit_rate.value // 8)
+            wav_file.setframerate(metadata.sample_rate.value)
+            wav_file.writeframes(audio)
+
+        wav_data = wav_buffer.getvalue()
+        if len(wav_data) > MAX_AUDIO_BYTES:
+            _LOGGER.warning(
+                "Audio file exceeds Cohere's 25 MB limit; aborting transcription"
+            )
+            return SpeechResult(None, SpeechResultState.ERROR)
+
         _LOGGER.debug(
             "Sending %d bytes to Cohere (model=%s, language=%s, transcript_mode=%s)",
             len(audio),
@@ -127,7 +143,7 @@ class CohereSTTEntity(SpeechToTextEntity):
 
         try:
             text = await data.client.async_transcribe(
-                bytes(audio),
+                wav_data,
                 language=language,
                 model=data.model,
                 transcript_mode=data.transcript_mode,
